@@ -1,0 +1,37 @@
+.smart-search[data-smart-search-theme-synced] .smart-search__input,
+.smart-search__field--portaled[data-smart-search-theme-synced]:not(
+    .smart-search__field--takeover
+  )
+  .smart-search__input {
+  font-size: var(--smart-search-input-text-size, 16px);
+  border: var(--smart-search-control-border-width, 1px) solid
+    var(--smart-search-control-border, var(--smart-search-border)) !important;
+  border-radius: var(
+    --smart-search-field-radius,
+    var(--smart-search-control-radius-auto, 999px)
+  );
+  background: var(
+    --smart-search-control-bg,
+    var(--smart-search-secondary)
+  ) !important;
+}
+
+.smart-search[data-smart-search-theme-synced] .smart-search__input:focus,
+.smart-search__field--portaled[data-smart-search-theme-synced]:not(
+    .smart-search__field--takeover
+  )
+  .smart-search__input:focus {
+  background: var(
+    --smart-search-control-bg,
+    var(--smart-search-secondary)
+  ) !important;
+}
+
+.smart-search__results--portaled[data-smart-search-theme-synced]:not(
+    .smart-search__results--takeover
+  ) {
+  border-radius: var(
+    --smart-search-panel-radius,
+    var(--smart-search-panel-radius-auto, 16px)
+  );
+}

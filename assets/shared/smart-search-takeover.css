@@ -1,0 +1,1216 @@
+/* Preserve the theme's button, label and hit area. Only its icon changes. */
+[data-smart-search-original-icon] {
+  display: none !important;
+}
+
+svg[data-smart-search-brand-icon] {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: inherit;
+  overflow: visible;
+  pointer-events: none;
+  vertical-align: middle;
+}
+
+/* The mark's weight is ours, not the theme's. SVG attributes lose to any
+   theme CSS, and Dawn-based themes ship
+   `svg:not(.spinner) * { vector-effect: non-scaling-stroke }`, which counts
+   the 3.5-unit lens stroke in screen pixels: twice as thick at 24px. */
+svg[data-smart-search-brand-icon] * {
+  vector-effect: none !important;
+}
+
+svg[data-smart-search-brand-icon] .smart-search-brand-lens path {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 3.5 !important;
+  stroke-linecap: round !important;
+}
+
+svg[data-smart-search-brand-icon] .smart-search-brand-hat path {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+.smart-search-brand-hat {
+  transform-origin: 24px 20px;
+  animation: smart-search-hat-tip 1.1s ease-in-out 1;
+}
+
+@keyframes smart-search-hat-tip {
+  0%, 100% { transform: rotate(0); }
+  45% { transform: translateY(-2px) rotate(-12deg); }
+  70% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-search-brand-hat { animation: none; }
+}
+
+html.smart-search-takeover-enabled [data-smart-search-inline-suppressed],
+html.smart-search-takeover-enabled
+  .smart-search__field--portaled:not(.smart-search__field--takeover),
+html.smart-search-takeover-enabled
+  .smart-search__results--portaled:not(.smart-search__results--takeover) {
+  display: none !important;
+}
+
+html.smart-search-takeover-open,
+html.smart-search-takeover-open body {
+  overflow: hidden !important;
+  scrollbar-gutter: stable;
+}
+
+.smart-search--takeover {
+  position: fixed;
+  top: var(--smart-search-takeover-top, 24px);
+  left: 50%;
+  z-index: 2147483000;
+  width: min(var(--smart-search-takeover-bar-width, 480px), calc(100vw - 16px));
+  height: var(--smart-search-takeover-bar-height, 48px);
+  margin: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.smart-search__takeover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(12, 12, 14, 0.14);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: smart-search-takeover-backdrop-in 0.18s ease-out;
+  pointer-events: auto;
+}
+
+.smart-search__takeover-backdrop[hidden],
+.smart-search__field--takeover[hidden] {
+  display: none !important;
+}
+
+.smart-search__field--takeover {
+  z-index: 2147483001;
+  left: 50% !important;
+  width: min(
+    var(--smart-search-takeover-bar-width, 480px),
+    calc(100vw - 16px)
+  ) !important;
+  translate: -50% 0;
+}
+
+.smart-search__field--takeover .smart-search__input {
+  height: var(--smart-search-takeover-bar-height, 48px);
+  min-height: var(--smart-search-takeover-bar-height, 48px);
+  padding-top: 0 !important;
+  padding-right: 52px !important;
+  padding-bottom: 0 !important;
+  font-size: var(
+    --smart-search-takeover-text-size,
+    var(--smart-search-input-text-size, 15px)
+  );
+  border: var(
+      --smart-search-takeover-border-width,
+      var(--smart-search-control-border-width, 1px)
+    )
+    solid
+    var(
+      --smart-search-takeover-border-color,
+      var(--smart-search-control-border, var(--smart-search-border))
+    ) !important;
+  border-radius: var(
+    --smart-search-takeover-bar-radius,
+    var(--smart-search-control-radius-auto, 24px)
+  );
+  background: var(
+    --smart-search-takeover-bar-background,
+    var(--smart-search-control-bg, var(--smart-search-secondary))
+  ) !important;
+}
+
+.smart-search__field--takeover .smart-search__input:focus {
+  background: var(
+    --smart-search-takeover-bar-background,
+    var(--smart-search-control-bg, var(--smart-search-bg))
+  ) !important;
+}
+
+.smart-search__results--takeover {
+  left: 50% !important;
+  width: min(
+    var(--smart-search-takeover-results-width, 720px),
+    calc(100vw - 16px)
+  ) !important;
+  max-height: min(
+    var(--smart-search-panel-max, 62vh),
+    var(--smart-search-takeover-results-height, 540px)
+  );
+  border-radius: var(
+    --smart-search-takeover-results-radius,
+    var(--smart-search-panel-radius-auto, 16px)
+  );
+  background: var(
+    --smart-search-takeover-results-background,
+    var(--smart-search-bg)
+  );
+  translate: -50% 0;
+  z-index: 2147483002;
+}
+
+.smart-search__results--takeover.smart-search__results--conversation-mode {
+  height: min(
+    var(--smart-search-panel-max, 62vh),
+    var(--smart-search-takeover-results-height, 540px)
+  );
+}
+
+/* Keep product details out of the image. The takeover has enough horizontal
+   room for image-led tiles, so each card uses a stable vertical hierarchy:
+   image, marquee title, full price, then a full-width purchase action. */
+.smart-search__results--takeover .smart-search__card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  aspect-ratio: auto;
+  min-height: 0;
+  border-radius: var(
+    --smart-search-card-radius,
+    var(--smart-search-card-radius-auto, 14px)
+  );
+  background: var(--smart-search-secondary);
+}
+
+.smart-search__results--takeover .smart-search__card-image-link {
+  position: relative;
+  inset: auto;
+  display: block;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.smart-search__results--takeover .smart-search__card-image {
+  padding: 0;
+  object-fit: cover;
+}
+
+.smart-search__results--takeover .smart-search__card-overlay,
+.smart-search__results--takeover
+  .smart-search__card--light
+  .smart-search__card-overlay {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-top: 1px solid var(--smart-search-border);
+  border-radius: 0;
+  background: var(--smart-search-bg);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.smart-search__results--takeover .smart-search__card-title,
+.smart-search__results--takeover
+  .smart-search__card--light
+  .smart-search__card-title {
+  min-width: 0;
+  color: var(--smart-search-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 1;
+}
+
+.smart-search__results--takeover .smart-search__card-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 0;
+}
+
+.smart-search__results--takeover .smart-search__card-price,
+.smart-search__results--takeover
+  .smart-search__card--light
+  .smart-search__card-price {
+  display: block;
+  overflow: visible;
+  color: var(--smart-search-text);
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.smart-search__results--takeover .smart-search__add-to-cart,
+.smart-search__results--takeover
+  .smart-search__card--light
+  .smart-search__add-to-cart {
+  width: 100%;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(
+    --smart-search-button-radius,
+    var(--smart-search-button-radius-auto, 9px)
+  );
+  background: var(--smart-search-button-bg, var(--smart-search-accent));
+  color: var(
+    --smart-search-button-text,
+    var(--smart-search-accent-text, #fff)
+  );
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  /* Some themes set button { text-align: start }. */
+  text-align: center;
+}
+
+.smart-search__results--takeover
+  .smart-search__add-to-cart:hover:not(:disabled),
+.smart-search__results--takeover
+  .smart-search__card--light
+  .smart-search__add-to-cart:hover:not(:disabled) {
+  background: var(--smart-search-button-bg, var(--smart-search-accent));
+  filter: brightness(0.94);
+}
+
+.smart-search__results--takeover .smart-search__add-to-cart:disabled,
+.smart-search__results--takeover
+  .smart-search__card--light
+  .smart-search__add-to-cart:disabled {
+  padding: 7px 10px;
+  color: var(--smart-search-button-disabled-text, var(--smart-search-muted));
+  background: var(
+    --smart-search-button-disabled-bg,
+    var(--smart-search-secondary)
+  );
+  box-shadow: inset 0 0 0 1px var(--smart-search-border);
+}
+
+/* Card styles (Card style in the embed, data-card-style on the panel).
+   All four share one card markup; Quick add and List rearrange its parts
+   with grid areas, with the overlay and footer wrappers set to
+   display: contents, so there is one Add button and tracking is unchanged.
+
+   Shared by every style: the brand and the sale / sold-out badge, the old
+   price crossed out, no link icon over the photo (the photo and name are
+   links), and product names that rest at their start. */
+.smart-search__results--takeover .smart-search__card-open {
+  display: none;
+}
+
+.smart-search__results--takeover .smart-search__card-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  display: block;
+  padding: 4px 7px;
+  border-radius: var(--smart-search-chip-radius, 999px);
+  background: color-mix(in srgb, var(--smart-search-bg) 92%, transparent);
+  color: var(--smart-search-text);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.smart-search__results--takeover .smart-search__card-badge--sale {
+  background: var(--smart-search-sale, #b42318);
+  color: #fff;
+}
+
+.smart-search__results--takeover .smart-search__card--sold-out .smart-search__card-image {
+  opacity: 0.5;
+}
+
+/* Theme sync sets a sale red that reads on the surface. Without it, red is
+   blended with the text colour, which stays readable on dark panels too. */
+.smart-search__results--takeover .smart-search__card-price--sale > span:first-child {
+  color: var(
+    --smart-search-sale-text,
+    color-mix(in srgb, var(--smart-search-sale, #b42318) 65%, var(--smart-search-text, #1a1a1a))
+  );
+}
+
+.smart-search__results--takeover .smart-search__card-compare-price {
+  margin-left: 5px;
+  color: var(--smart-search-muted);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.smart-search__results--takeover .smart-search__card-vendor {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--smart-search-muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A scrolling name rests at its start, fading out on the right, and only
+   scrolls while its card is hovered, so it never sits mid-word. */
+.smart-search__results--takeover .smart-search__card-title--marquee {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
+}
+
+.smart-search__results--takeover .smart-search__card-title--marquee .smart-search__marquee-inner {
+  animation: none;
+}
+
+.smart-search__results--takeover .smart-search__card:hover .smart-search__card-title--marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 20px), transparent 100%);
+}
+
+.smart-search__results--takeover .smart-search__card:hover .smart-search__card-title--marquee .smart-search__marquee-inner {
+  animation: smart-search-marquee var(--marquee-duration, 10s) linear infinite;
+}
+
+/* With scrolling off, a name wraps to two lines and ends with "…". */
+.smart-search__results--takeover[data-marquee="off"] .smart-search__card-title,
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card-title {
+  white-space: normal;
+}
+
+.smart-search__results--takeover[data-marquee="off"] .smart-search__marquee-inner,
+.smart-search__results--takeover[data-card-style="list"] .smart-search__marquee-inner {
+  display: -webkit-box;
+  width: auto;
+  overflow: hidden;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  animation: none !important;
+}
+
+.smart-search__results--takeover[data-card-style="list"] [data-smart-search-duplicate] {
+  display: none;
+}
+
+.smart-search__results--takeover[data-marquee="off"]:not([data-card-style="list"]) .smart-search__card-title {
+  min-height: 2.6em;
+}
+
+/* Framed (default): a hairline frame, no rule under the photo, a slimmer
+   button. */
+.smart-search__results--takeover[data-card-style="framed"] .smart-search__card {
+  border: 1px solid color-mix(in srgb, var(--smart-search-text) 13%, transparent);
+  background: var(--smart-search-bg);
+}
+
+.smart-search__results--takeover[data-card-style="framed"] .smart-search__card-overlay {
+  gap: 4px;
+  border-top: 0;
+}
+
+.smart-search__results--takeover[data-card-style="framed"] .smart-search__card-footer {
+  gap: 6px;
+}
+
+.smart-search__results--takeover[data-card-style="framed"] .smart-search__add-to-cart,
+.smart-search__results--takeover[data-card-style="framed"] .smart-search__add-to-cart:disabled {
+  min-height: 28px;
+  padding-block: 5px;
+}
+
+/* Clean, Quick add and List: no frame; the photo sits on its own tile. */
+.smart-search__results--takeover:is([data-card-style="clean"], [data-card-style="quick"], [data-card-style="list"]) .smart-search__card {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.smart-search__results--takeover:is([data-card-style="clean"], [data-card-style="quick"]) .smart-search__card-image-link {
+  border-radius: var(--smart-search-card-radius);
+  background-color: var(--smart-search-secondary);
+}
+
+.smart-search__results--takeover:is([data-card-style="clean"], [data-card-style="quick"], [data-card-style="list"]) .smart-search__card-overlay {
+  gap: 3px;
+  padding: 7px 0 0;
+  border-top: 0;
+  background: transparent;
+}
+
+/* Framed and Clean: the photo keeps its square and the details stack from
+   the top, with the button at the bottom, so every card in a row lines up
+   whatever its name length or state. */
+.smart-search__results--takeover:is([data-card-style="framed"], [data-card-style="clean"]) .smart-search__card {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.smart-search__results--takeover:is([data-card-style="framed"], [data-card-style="clean"]) .smart-search__card-overlay {
+  display: flex;
+  flex-direction: column;
+}
+
+.smart-search__results--takeover:is([data-card-style="framed"], [data-card-style="clean"]) .smart-search__card-footer {
+  margin-top: auto;
+}
+
+/* Clean: brand above the name, and a quiet outlined button. */
+.smart-search__results--takeover[data-card-style="clean"] .smart-search__card-vendor {
+  display: block;
+}
+
+.smart-search__results--takeover[data-card-style="clean"] .smart-search__card-footer {
+  gap: 7px;
+}
+
+.smart-search__results--takeover[data-card-style="clean"] .smart-search__add-to-cart,
+.smart-search__results--takeover[data-card-style="clean"] .smart-search__add-to-cart:disabled {
+  min-height: 28px;
+  padding-block: 5px;
+}
+
+.smart-search__results--takeover[data-card-style="clean"] .smart-search__add-to-cart:not(:disabled) {
+  background: transparent;
+  color: var(--smart-search-text);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.smart-search__results--takeover[data-card-style="clean"] .smart-search__add-to-cart:hover:not(:disabled) {
+  background: var(--smart-search-secondary);
+  filter: none;
+}
+
+/* Quick add: the button sits on the photo's corner, so there's no button
+   row and more products fit. */
+.smart-search__results--takeover[data-card-style="quick"] .smart-search__card {
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "photo" "name" "price";
+}
+
+.smart-search__results--takeover:is([data-card-style="quick"], [data-card-style="list"]) .smart-search__card-overlay,
+.smart-search__results--takeover:is([data-card-style="quick"], [data-card-style="list"]) .smart-search__card-footer {
+  display: contents;
+}
+
+.smart-search__results--takeover:is([data-card-style="quick"], [data-card-style="list"]) .smart-search__card-image-link {
+  grid-area: photo;
+}
+
+.smart-search__results--takeover:is([data-card-style="quick"], [data-card-style="list"]) .smart-search__card-title {
+  grid-area: name;
+}
+
+.smart-search__results--takeover:is([data-card-style="quick"], [data-card-style="list"]) .smart-search__card-price {
+  grid-area: price;
+}
+
+.smart-search__results--takeover[data-card-style="quick"] .smart-search__card-title {
+  margin-top: 7px;
+}
+
+.smart-search__results--takeover[data-card-style="quick"] .smart-search__card-price {
+  margin-top: 3px;
+}
+
+.smart-search__results--takeover[data-card-style="quick"] .smart-search__add-to-cart {
+  z-index: 2;
+  grid-area: photo;
+  align-self: end;
+  justify-self: end;
+  width: auto;
+  min-height: 28px;
+  margin: 6px;
+  padding: 5px 11px 5px 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.smart-search__results--takeover[data-card-style="quick"] .smart-search__add-to-cart::before {
+  content: "+";
+  margin-right: 3px;
+  font-weight: 800;
+}
+
+/* Focus ring. The base white ring is for buttons over a photo's dark
+   overlay; here the button sits on the panel, so the ring takes the panel's
+   text colour (which reads on its background). Quick add sits on the photo
+   itself, so a panel-coloured gap separates the ring from it. */
+.smart-search__results--takeover .smart-search__card .smart-search__add-to-cart:focus-visible {
+  outline: 2px solid var(--smart-search-text);
+  outline-offset: 2px;
+}
+
+.smart-search__results--takeover[data-card-style="quick"] .smart-search__card .smart-search__add-to-cart:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--smart-search-bg),
+    0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Sold out shows as the badge on a faded photo, not a button. Only sold-out
+   cards: Add is also disabled while adding and while it shows "Added ✓" or
+   "Error", and that feedback must stay visible. */
+.smart-search__results--takeover[data-card-style="quick"] .smart-search__card--sold-out .smart-search__add-to-cart:disabled {
+  display: none;
+}
+
+/* List: one product per row, thumbnail, brand, name, price, Add on the
+   right. */
+/* The column token is reset too: the panel's row trimming reads it, and a
+   five-column count over a one-column list would treat five rows as one. */
+.smart-search__results.smart-search__results--takeover[data-card-style="list"] .smart-search__grid {
+  --smart-search-columns: 1;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0;
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card {
+  width: 100% !important;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "photo brand add"
+    "photo name add"
+    "photo price add";
+  align-items: center;
+  column-gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--smart-search-text) 12%, transparent);
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card:hover {
+  transform: none;
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card-image-link {
+  width: 64px;
+  height: 64px;
+  align-self: center;
+  border-radius: min(var(--smart-search-card-radius), 12px);
+  background-color: var(--smart-search-secondary);
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card-badge {
+  top: 3px;
+  left: 3px;
+  padding: 3px 5px;
+  font-size: 8.5px;
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card-vendor {
+  display: block;
+  grid-area: brand;
+  align-self: end;
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__card-price {
+  align-self: start;
+  margin-top: 2px;
+}
+
+.smart-search__results--takeover[data-card-style="list"] .smart-search__add-to-cart {
+  grid-area: add;
+  width: auto;
+  min-height: 30px;
+  padding: 5px 14px;
+}
+
+@media (min-width: 701px) {
+  .smart-search__results--takeover .smart-search__products-pane .smart-search__grid,
+  .smart-search__results--takeover.smart-search__results--sparse[data-result-count="2"]
+    .smart-search__grid {
+    grid-template-columns: repeat(3, minmax(0, 190px));
+    justify-content: center;
+  }
+
+  .smart-search__results--takeover.smart-search__results--sparse[data-result-count="2"]
+    .smart-search__grid {
+    grid-template-columns: repeat(2, minmax(0, 190px));
+  }
+
+  .smart-search__results--takeover.smart-search__results--sparse[data-result-count="1"]
+    .smart-search__grid {
+    grid-template-columns: minmax(0, 280px);
+  }
+
+  .smart-search__results--takeover .smart-search__card {
+    width: min(100%, 190px);
+    justify-self: center;
+  }
+
+  .smart-search__results--takeover.smart-search__results--sparse[data-result-count="1"]
+    .smart-search__card {
+    width: min(100%, 280px);
+  }
+}
+
+.smart-search__takeover-close {
+  position: absolute;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--smart-search-muted);
+  box-shadow: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.smart-search__takeover-close:hover {
+  color: var(--smart-search-text);
+  background: var(--smart-search-secondary);
+}
+
+.smart-search__takeover-close:focus-visible {
+  outline: 2px solid var(--smart-search-accent);
+  outline-offset: 2px;
+}
+
+.smart-search__takeover-close svg {
+  width: 17px;
+  height: 17px;
+}
+
+@keyframes smart-search-takeover-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Must match the phone breakpoint in smart-search.css and the matchMedia in
+   smart-search.js — the bar-driven conversation behavior, the pane-hiding
+   layout, and this full-bleed geometry have to flip together. */
+@media (max-width: 700px) {
+  .smart-search--takeover {
+    top: var(--smart-search-takeover-top, 12px);
+  }
+
+  .smart-search__field--takeover {
+    top: calc(
+      var(--smart-search-mobile-viewport-top, 0px) +
+        max(8px, env(safe-area-inset-top))
+    ) !important;
+    left: calc(
+      var(--smart-search-mobile-viewport-left, 0px) +
+        max(8px, env(safe-area-inset-left))
+    ) !important;
+    width: calc(
+      var(--smart-search-mobile-viewport-width, 100vw) -
+        max(8px, env(safe-area-inset-left)) -
+        max(8px, env(safe-area-inset-right))
+    ) !important;
+    translate: 0 0;
+    transition: none;
+  }
+
+  .smart-search__field--takeover .smart-search__input {
+    min-height: 44px;
+    font-size: max(16px, var(--smart-search-takeover-text-size, 15px));
+  }
+
+  .smart-search__takeover-close {
+    right: 2px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Full-bleed panel: the results own everything below the bar, edge to
+     edge and down past the keyboard to the bottom of the screen. !important
+     is required to beat the JS inline positioning; max-width/margin undo the
+     portaled base rule's floating-card clamps. */
+  .smart-search__results--takeover {
+    top: calc(
+      var(--smart-search-mobile-viewport-top, 0px) +
+        max(8px, env(safe-area-inset-top)) +
+        max(44px, var(--smart-search-takeover-bar-height, 48px)) + 8px
+    ) !important;
+    left: var(--smart-search-mobile-viewport-left, 0px) !important;
+    width: var(--smart-search-mobile-viewport-width, 100vw) !important;
+    max-width: none !important;
+    bottom: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 0;
+    translate: 0 0;
+    overscroll-behavior: contain;
+  }
+
+  /* Three square cards a row (two below 360px, see smart-search.css), with
+     the card text and button scaled down to match. */
+  .smart-search__results--takeover .smart-search__card-image-link {
+    aspect-ratio: 1 / 1;
+  }
+
+  .smart-search__results--takeover .smart-search__grid,
+  .smart-search__results--takeover .smart-search__skeleton-grid {
+    --smart-search-columns: 3;
+  }
+
+  .smart-search__results--takeover .smart-search__card-overlay,
+  .smart-search__results--takeover
+    .smart-search__card--light
+    .smart-search__card-overlay {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .smart-search__results--takeover .smart-search__card-title,
+  .smart-search__results--takeover
+    .smart-search__card--light
+    .smart-search__card-title {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .smart-search__results--takeover .smart-search__card-price,
+  .smart-search__results--takeover
+    .smart-search__card--light
+    .smart-search__card-price {
+    font-size: 12.5px;
+  }
+
+  .smart-search__results--takeover .smart-search__add-to-cart,
+  .smart-search__results--takeover
+    .smart-search__card--light
+    .smart-search__add-to-cart,
+  .smart-search__results--takeover .smart-search__add-to-cart:disabled,
+  .smart-search__results--takeover
+    .smart-search__card--light
+    .smart-search__add-to-cart:disabled {
+    min-height: 30px;
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+
+  /* Frameless styles keep their details flush with the photo, whatever the
+     photo's tone. */
+  .smart-search__results.smart-search__results--takeover:is([data-card-style="clean"], [data-card-style="quick"], [data-card-style="list"]) .smart-search__card-overlay {
+    padding: 6px 0 0;
+  }
+
+  /* Every card style gets the same phone-sized tap target. */
+  .smart-search__results.smart-search__results--takeover[data-card-style] .smart-search__add-to-cart {
+    min-height: 30px;
+    padding-block: 6px;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-card-style="list"] .smart-search__add-to-cart {
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-card-style="quick"] .smart-search__add-to-cart {
+    padding-inline: 9px 11px;
+  }
+}
+
+@media (max-width: 359px) {
+  .smart-search__results--takeover .smart-search__grid,
+  .smart-search__results--takeover .smart-search__skeleton-grid {
+    --smart-search-columns: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-search__takeover-backdrop {
+    animation: none !important;
+  }
+}
+
+/* Corners. The takeover has one corner setting (Corners in the embed), so
+   every shape in it comes from one value, --smart-search-corner: set inline
+   from Liquid for Square / Slightly rounded / Rounded / Pill, or by theme
+   sync from the theme's buttons for Match my theme.
+   - Single-line controls (search bar, follow-up field, Ask, Add) take it as
+     is; a large value is clamped by the browser into a clean pill.
+   - Anything that can wrap (suggestions, chips) is capped at 18px: one line
+     still reads as a pill, two lines become a rounded rectangle instead of
+     a capsule whose text runs into the curves.
+   - Larger surfaces get smaller caps, so a pill-shaped theme gets softly
+     rounded cards and panels rather than ovals. */
+.smart-search__field.smart-search__field--takeover,
+.smart-search__results.smart-search__results--takeover {
+  --smart-search-corner-base: var(--smart-search-corner, 10px);
+  --smart-search-takeover-bar-radius: var(--smart-search-corner-base);
+  --smart-search-field-radius: var(--smart-search-corner-base);
+  --smart-search-button-radius: var(--smart-search-corner-base);
+  --smart-search-pill-radius: min(var(--smart-search-corner-base), 18px);
+  --smart-search-chip-radius: min(var(--smart-search-corner-base), 18px);
+  --smart-search-card-radius: min(var(--smart-search-corner-base), 16px);
+  --smart-search-surface-radius: min(var(--smart-search-corner-base), 12px);
+  --smart-search-takeover-results-radius: min(var(--smart-search-corner-base), 20px);
+  --smart-search-panel-radius: min(var(--smart-search-corner-base), 20px);
+}
+
+/* The rounder a suggestion, the further its text sits from the curve. */
+.smart-search__results--takeover .smart-search__question-starter {
+  padding-inline: max(
+    calc(var(--smart-search-pill-padding, 6px) * 1.5),
+    calc(var(--smart-search-pill-radius) * 0.7)
+  );
+}
+
+.smart-search__results--takeover .smart-search__chip {
+  padding-inline: max(
+    calc(var(--smart-search-pill-padding, 4.4px) * 2.2),
+    calc(var(--smart-search-pill-radius) * 0.7)
+  );
+}
+
+.smart-search__results--takeover .smart-search__skeleton-card {
+  border-radius: var(--smart-search-card-radius);
+}
+
+/* Right drawer, left drawer, and full screen placements. Growsearch draws
+   its own surface (the sheet) on top of any theme: the field sits at its
+   top and the panel fills the rest, down to the bottom of the screen. The
+   sheet takes the results area width and colour (see syncSheet). Phones keep
+   the overlay's full-bleed layout above, whatever the placement. */
+.smart-search__takeover-sheet {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 2147483000;
+  width: min(var(--smart-search-sheet-width, 720px), calc(100vw - 48px));
+  background: var(--smart-search-sheet-background, #fff);
+  box-shadow: 0 0 48px rgba(12, 12, 14, 0.18);
+}
+
+.smart-search__takeover-sheet[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .smart-search__takeover-sheet {
+    display: none !important;
+  }
+}
+
+@media (min-width: 701px) {
+  .smart-search__takeover-sheet[data-smart-search-placement="right"] {
+    right: 0;
+    --smart-search-sheet-from: 100%;
+    animation: smart-search-sheet-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .smart-search__takeover-sheet[data-smart-search-placement="left"] {
+    left: 0;
+    --smart-search-sheet-from: -100%;
+    animation: smart-search-sheet-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .smart-search__takeover-sheet[data-smart-search-placement="fullscreen"] {
+    left: 0;
+    width: 100vw;
+    box-shadow: none;
+    animation: smart-search-takeover-backdrop-in 0.18s ease-out;
+  }
+
+  .smart-search__field.smart-search__field--takeover[data-smart-search-placement] {
+    top: 24px !important;
+    translate: none;
+    transition: none;
+  }
+
+  .smart-search__field.smart-search__field--takeover[data-smart-search-placement="right"],
+  .smart-search__field.smart-search__field--takeover[data-smart-search-placement="left"] {
+    width: calc(
+      min(var(--smart-search-sheet-width, 720px), calc(100vw - 48px)) - 48px
+    ) !important;
+    animation: smart-search-sheet-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .smart-search__field.smart-search__field--takeover[data-smart-search-placement="right"] {
+    right: 24px !important;
+    left: auto !important;
+    /* Slides by the sheet's width, so the field travels with its surface. */
+    --smart-search-sheet-from: min(var(--smart-search-sheet-width, 720px), calc(100vw - 48px));
+  }
+
+  .smart-search__field.smart-search__field--takeover[data-smart-search-placement="left"] {
+    left: 24px !important;
+    --smart-search-sheet-from: calc(
+      -1 * min(var(--smart-search-sheet-width, 720px), calc(100vw - 48px))
+    );
+  }
+
+  .smart-search__field.smart-search__field--takeover[data-smart-search-placement="fullscreen"] {
+    left: 50% !important;
+    translate: -50% 0;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement] {
+    top: var(--smart-search-sheet-top, 96px) !important;
+    bottom: 0 !important;
+    width: min(var(--smart-search-sheet-width, 720px), calc(100vw - 48px)) !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0;
+    border-top: 1px solid var(--smart-search-hairline, var(--smart-search-border));
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    translate: none;
+    animation: smart-search-takeover-backdrop-in 0.18s ease-out;
+    /* Lays out from the drawer's width (see the container rules below). */
+    container: smart-search-sheet / inline-size;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="right"] {
+    right: 0 !important;
+    left: auto !important;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="left"] {
+    left: 0 !important;
+  }
+
+  /* A drawer's panel slides in with the drawer (see syncSheet) instead of
+     fading: the panel is transparent, so a fade would show its content over
+     the page ahead of the surface. */
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="right"],
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="left"] {
+    animation: none;
+  }
+
+  /* Full screen centres browsing in a 1200px column. Results run edge to
+     edge, since the assistant sits beside the products there. Sparse results
+     (one or two products) keep the column and their own layout. */
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"] {
+    left: 0 !important;
+    width: 100vw !important;
+    padding-inline: max(0px, calc((100vw - 1200px) / 2));
+  }
+
+  .smart-search__results.smart-search__results--takeover.smart-search__results--conversation-mode[data-smart-search-placement="fullscreen"]:not(.smart-search__results--sparse) {
+    padding-inline: clamp(24px, 2.5vw, 48px);
+  }
+
+  /* The assistant needs a reading column, not two fifths of the screen; the
+     products take the rest. */
+  .smart-search__results--takeover[data-smart-search-placement="fullscreen"]:not(.smart-search__results--sparse)
+    .smart-search__workspace {
+    grid-template-columns: clamp(280px, 26%, 360px) minmax(0, 1fr);
+  }
+
+  .smart-search__results--takeover[data-smart-search-placement="fullscreen"].smart-search__results--sparse
+    .smart-search__products-pane
+    .smart-search__grid {
+    --smart-search-columns: 4;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* As many columns as fit, each card filling its column; cards grow a
+     little on big screens rather than shrinking to fit more columns. */
+  .smart-search__results--takeover[data-smart-search-placement="fullscreen"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid {
+    grid-template-columns: repeat(auto-fill, minmax(clamp(176px, 11vw, 240px), 1fr));
+    justify-content: stretch;
+  }
+
+  .smart-search__results--takeover[data-smart-search-placement="fullscreen"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__card {
+    width: 100%;
+  }
+
+  /* List rows sit side by side once the pane is wide enough. Each section
+     measures its own width, so the top row's dividers can be hidden for
+     exactly as many columns as the grid lays out. */
+  .smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__section {
+    container: smart-search-list / inline-size;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    column-gap: 32px;
+  }
+
+  /* Top-row cards keep the same padding and a transparent divider, so the
+     columns line up. */
+  .smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__card:first-child {
+    padding-top: 10px;
+    border-top: 1px solid transparent;
+  }
+}
+
+/* Each query sets the column count and hides that many top-row dividers
+   together, so the two can never disagree: n columns of at least 360px with
+   32px gaps from n × 392 − 32px, up to four. The container only exists in
+   full screen List, so these never apply anywhere else. Same selectors as
+   the single-column rule above, so these win by coming later. */
+@container smart-search-list (min-width: 752px) {
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid > .smart-search__card:nth-child(-n + 2) {
+    border-top-color: transparent;
+  }
+}
+
+@container smart-search-list (min-width: 1144px) {
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid > .smart-search__card:nth-child(-n + 3) {
+    border-top-color: transparent;
+  }
+}
+
+@container smart-search-list (min-width: 1536px) {
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .smart-search__results.smart-search__results--takeover[data-smart-search-placement="fullscreen"][data-card-style="list"]:not(.smart-search__results--sparse)
+    .smart-search__products-pane
+    .smart-search__grid > .smart-search__card:nth-child(-n + 4) {
+    border-top-color: transparent;
+  }
+}
+
+@keyframes smart-search-sheet-in {
+  from {
+    transform: translateX(var(--smart-search-sheet-from, 100%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-search__takeover-sheet,
+  .smart-search__field--takeover[data-smart-search-placement],
+  .smart-search__results--takeover[data-smart-search-placement] {
+    animation: none !important;
+  }
+}
+
+/* A drawer can be anything from ~400px to 1200px wide, so its panel lays
+   out from its own width, not the viewport's. Below 700px the assistant pane
+   no longer fits beside the products, so the products take the full width
+   and come first, and the assistant becomes a slim footer: one scrolling row
+   of suggested questions above the composer, with answers stacking above
+   them once asked. */
+@container smart-search-sheet (max-width: 700px) {
+  .smart-search__workspace {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .smart-search__products-pane {
+    order: 1;
+    flex: 1 1 0;
+    padding-top: 4px;
+  }
+
+  .smart-search__conversation-pane {
+    order: 2;
+    flex: 0 1 auto;
+    max-height: 45%;
+    /* Inset like the product grid, so both edges line up. */
+    padding: 12px 16px 2px;
+    border-right: 0;
+    border-top: 1px solid var(--smart-search-hairline, var(--smart-search-border));
+  }
+
+  /* "Assistant / Ask about these results" repeats what the composer says. */
+  .smart-search__conversation-header {
+    display: none;
+  }
+
+  .smart-search__conversation-log {
+    min-height: 0;
+    padding: 0 0 10px;
+  }
+
+  .smart-search__conversation-log:not(:has(.smart-search__conversation-message, .smart-search__conversation-intro, .smart-search__conversation-empty:not(:empty))) {
+    display: none;
+  }
+
+  .smart-search__question-options--compact {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0 0 10px;
+    border: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .smart-search__question-options--compact::-webkit-scrollbar {
+    display: none;
+  }
+
+  .smart-search__question-options--compact .smart-search__question-starter {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* The label stays for screen readers; the placeholder says it on screen. */
+  .smart-search__conversation-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .smart-search__conversation-controls .smart-search__conversation-input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

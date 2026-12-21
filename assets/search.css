@@ -1,0 +1,14 @@
+.growsearch { color: inherit; font: inherit; max-width: 100%; }
+.growsearch *, .growsearch *::before, .growsearch *::after { box-sizing: border-box; }
+.growsearch__form label { display: block; margin-bottom: .5rem; font-weight: 600; }
+.growsearch__input-row { display: flex; gap: .5rem; }
+.growsearch__input-row input[type="search"] { min-width: 0; width: 100%; flex: 1; font: inherit; padding: .8rem 1rem; border: 1px solid #aaa; border-radius: .35rem; background: inherit; color: inherit; }
+.growsearch__input-row button { font: inherit; padding: .8rem 1rem; cursor: pointer; }
+.growsearch__status { min-height: 1.5em; font-size: .9em; margin: .75rem 0; }
+.growsearch .growsearch__results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.growsearch__results li { margin: 0; padding: 0; min-width: 0; }
+.growsearch__results a { display: flex; flex-direction: column; gap: .35rem; color: inherit; text-decoration: none; height: 100%; }
+.growsearch__results img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: .35rem; }
+.growsearch__title { font-weight: 600; overflow-wrap: anywhere; }
+.growsearch__price { font-size: .9em; }
+.growsearch :is(input, button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

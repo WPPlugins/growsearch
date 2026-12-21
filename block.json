@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "growsearch/search",
+  "version": "1.2.2",
+  "title": "Growsearch",
+  "category": "widgets",
+  "icon": "search",
+  "description": "Product search with optional AI results from your WooCommerce catalog.",
+  "textdomain": "growsearch",
+  "attributes": {
+    "fullPanel": { "type": "boolean", "default": false }
+  },
+  "supports": { "html": false },
+  "editorScript": "file:./assets/block.js"
+}

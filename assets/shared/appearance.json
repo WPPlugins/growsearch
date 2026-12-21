@@ -1,0 +1,356 @@
+{
+  "show_brand_icon": {
+    "type": "checkbox",
+    "label": "Show Growsearch search icon",
+    "default": true
+  },
+  "placement": {
+    "type": "select",
+    "label": "Placement",
+    "options": [
+      {
+        "value": "overlay",
+        "label": "Centred overlay"
+      },
+      {
+        "value": "right",
+        "label": "Right drawer"
+      },
+      {
+        "value": "left",
+        "label": "Left drawer"
+      },
+      {
+        "value": "fullscreen",
+        "label": "Full screen"
+      }
+    ],
+    "default": "overlay"
+  },
+  "intercept_search_forms": {
+    "type": "checkbox",
+    "label": "Replace search form submissions",
+    "default": true
+  },
+  "theme_sync": {
+    "type": "checkbox",
+    "label": "Match store colors and type",
+    "default": true
+  },
+  "automatic_style": {
+    "type": "checkbox",
+    "label": "Match theme control styling",
+    "default": true
+  },
+  "corner_style": {
+    "type": "select",
+    "label": "Corners",
+    "options": [
+      {
+        "value": "theme",
+        "label": "Match my theme"
+      },
+      {
+        "value": "square",
+        "label": "Square"
+      },
+      {
+        "value": "soft",
+        "label": "Slightly rounded"
+      },
+      {
+        "value": "rounded",
+        "label": "Rounded"
+      },
+      {
+        "value": "pill",
+        "label": "Pill"
+      }
+    ],
+    "default": "theme"
+  },
+  "accent_color": {
+    "type": "color",
+    "label": "Accent color fallback",
+    "default": "#000000"
+  },
+  "surface_color": {
+    "type": "color",
+    "label": "Surface color fallback",
+    "default": "#ffffff"
+  },
+  "text_color": {
+    "type": "color",
+    "label": "Text color fallback",
+    "default": "#1a1a1a"
+  },
+  "search_bar_width": {
+    "type": "range",
+    "label": "Width",
+    "min": 320,
+    "max": 720,
+    "step": 20,
+    "default": 480
+  },
+  "search_bar_height": {
+    "type": "range",
+    "label": "Height",
+    "min": 40,
+    "max": 72,
+    "step": 2,
+    "default": 48
+  },
+  "search_text_size": {
+    "type": "range",
+    "label": "Text size",
+    "min": 12,
+    "max": 22,
+    "step": 1,
+    "default": 15
+  },
+  "search_bar_border_width": {
+    "type": "range",
+    "label": "Border width",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 1
+  },
+  "search_bar_background": {
+    "type": "color",
+    "label": "Background"
+  },
+  "search_bar_border_color": {
+    "type": "color",
+    "label": "Border color"
+  },
+  "results_area_width": {
+    "type": "range",
+    "label": "Width",
+    "min": 680,
+    "max": 1200,
+    "step": 20,
+    "default": 720
+  },
+  "results_area_height": {
+    "type": "range",
+    "label": "Maximum height",
+    "min": 280,
+    "max": 800,
+    "step": 20,
+    "default": 540
+  },
+  "results_area_background": {
+    "type": "color",
+    "label": "Background"
+  },
+  "pill_text_size": {
+    "type": "range",
+    "label": "Text size",
+    "min": 9,
+    "max": 20,
+    "step": 1,
+    "default": 12
+  },
+  "pill_padding": {
+    "type": "range",
+    "label": "Padding",
+    "min": 2,
+    "max": 16,
+    "step": 1,
+    "default": 5
+  },
+  "pill_color": {
+    "type": "color",
+    "label": "Pill color"
+  },
+  "pill_text_color": {
+    "type": "color",
+    "label": "Pill text color"
+  },
+  "button_color": {
+    "type": "color",
+    "label": "Button color"
+  },
+  "button_text_color": {
+    "type": "color",
+    "label": "Button text color"
+  },
+  "sold_out_button_color": {
+    "type": "color",
+    "label": "Sold-out button color"
+  },
+  "sold_out_text_color": {
+    "type": "color",
+    "label": "Sold-out text color"
+  },
+  "add_label": {
+    "type": "text",
+    "label": "Add label",
+    "default": "Add"
+  },
+  "sold_out_label": {
+    "type": "text",
+    "label": "Sold-out label",
+    "default": "Sold out"
+  },
+  "adding_label": {
+    "type": "text",
+    "label": "\"Adding\" label",
+    "default": "Adding…"
+  },
+  "added_label": {
+    "type": "text",
+    "label": "\"Added\" label",
+    "default": "Added ✓"
+  },
+  "card_style": {
+    "type": "select",
+    "label": "Card style",
+    "options": [
+      {
+        "value": "framed",
+        "label": "Framed"
+      },
+      {
+        "value": "clean",
+        "label": "Clean"
+      },
+      {
+        "value": "quick",
+        "label": "Quick add on photo"
+      },
+      {
+        "value": "list",
+        "label": "List"
+      }
+    ],
+    "default": "framed"
+  },
+  "title_marquee": {
+    "type": "checkbox",
+    "label": "Scroll long product names",
+    "default": true
+  },
+  "placeholder": {
+    "type": "text",
+    "label": "Placeholder text",
+    "default": "Describe what you're looking for..."
+  },
+  "example_1": {
+    "type": "text",
+    "label": "Example prompt 1",
+    "default": "Black shoes for a formal event under $150"
+  },
+  "example_2": {
+    "type": "text",
+    "label": "Example prompt 2",
+    "default": "A birthday gift for my 50yr old sister"
+  },
+  "example_3": {
+    "type": "text",
+    "label": "Example prompt 3",
+    "default": "Laptop bag that fits a 16\" MacBook"
+  },
+  "pill_shape": {
+    "type": "select",
+    "label": "Shape",
+    "options": [
+      {
+        "value": "pill",
+        "label": "Pill"
+      },
+      {
+        "value": "rounded",
+        "label": "Rounded"
+      },
+      {
+        "value": "square",
+        "label": "Square"
+      },
+      {
+        "value": "custom",
+        "label": "Custom corner radius"
+      }
+    ],
+    "default": "pill"
+  },
+  "pill_radius": {
+    "type": "range",
+    "label": "Corner radius",
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "default": 10
+  },
+  "field_shape": {
+    "type": "select",
+    "label": "Search box shape",
+    "options": [
+      {
+        "value": "auto",
+        "label": "Auto (match theme)"
+      },
+      {
+        "value": "pill",
+        "label": "Pill"
+      },
+      {
+        "value": "rounded",
+        "label": "Rounded"
+      },
+      {
+        "value": "square",
+        "label": "Square"
+      },
+      {
+        "value": "custom",
+        "label": "Custom corner radius"
+      }
+    ],
+    "default": "auto"
+  },
+  "field_radius": {
+    "type": "range",
+    "label": "Search box corner radius",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "default": 27
+  },
+  "panel_shape": {
+    "type": "select",
+    "label": "Results panel shape",
+    "options": [
+      {
+        "value": "auto",
+        "label": "Auto (match theme)"
+      },
+      {
+        "value": "rounded",
+        "label": "Rounded"
+      },
+      {
+        "value": "soft",
+        "label": "Soft"
+      },
+      {
+        "value": "square",
+        "label": "Square"
+      },
+      {
+        "value": "custom",
+        "label": "Custom corner radius"
+      }
+    ],
+    "default": "auto"
+  },
+  "panel_radius": {
+    "type": "range",
+    "label": "Results panel corner radius",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "default": 16
+  }
+}
